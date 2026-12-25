@@ -1,6 +1,6 @@
 # problem1：文具采购结算
 
-## 背景与目标
+## 这道题要做什么
 
 班级采购文具：买若干支铅笔和若干本笔记本，付款后需要算出总价和找零。
 
@@ -20,7 +20,7 @@ pencil-count pencil-price notebook-count notebook-price paid
 - `notebook-price`：笔记本单价
 - `paid`：付款金额
 
-## 计算规则
+## 按什么规则计算
 
 1. 总价 `total = pencil-count × pencil-price + notebook-count × notebook-price`
 2. 找零 `change = paid - total`
@@ -53,7 +53,7 @@ total=59
 change=41
 ```
 
-## 输入输出写法提示
+## 输入输出怎么写
 
 第 02 章会系统讲输入输出，本题直接给出所需模板：`(read)` 从标准输入读入一个数字，`(display x)` 输出 `x`，`(newline)` 换行。
 
@@ -78,13 +78,13 @@ change=41
 (newline)
 ```
 
-## 数据范围与工程要求
+## 数据范围和工程要求
 
 - 所有输入都是非负整数；商品数量和单价不超过 `10^9`。
 - 请用 `define` 给总价、找零等结果命名后再输出，不要把整个计算直接塞进 `display`。
 - 输入保证合法，不需要额外校验。
 
-## 提交位置
+## 完成后怎么提交和评测
 
 在 `problem1/yourcode.rkt` 中完成（文件顶部保持 `#lang sicp`）。写完后在章节目录运行：
 

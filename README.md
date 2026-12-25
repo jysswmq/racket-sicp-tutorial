@@ -1,12 +1,14 @@
 # Racket / SICP 中文分类教程
 
-一套按 C 语言学习顺序编排的 Racket（`#lang sicp`）入门教程：从变量、输入输出、条件、函数出发，逐步学到递归、列表、高阶函数、赋值与状态、数据抽象。
+一套按 C 语言学习顺序编排的 Racket（`#lang sicp`）入门教程：从变量、输入输出、条件、函数出发，逐步学到递归、列表、高阶函数、赋值与状态、数据抽象，最后挑战流与迷你解释器两个进阶主题。
 
-- **9 个章节**，每章包含讲解 `content.md`、可运行演示 `demo.rkt`、免配置本地评测器 `judge.rkt`
-- **27 道综合题**（每章 3 道），题目放在独立的 `problemN/` 目录中
-- **226 个评测测试点**，支持 `AC` / `WA` / `RE` / `CE` / `TLE` 判定
+- **11 个章节**（9 章基础 + 2 章进阶），每章包含讲解 `content.md`、可运行演示 `demo.rkt`、免配置本地评测器 `judge.rkt`
+- **33 道综合题**（每章 3 道），题目放在独立的 `problemN/` 目录中
+- **275 个评测测试点**，支持 `AC` / `WA` / `RE` / `CE` / `TLE` 判定
 - **不附参考答案**：每道题都有详细题面、样例、数据范围和工程要求；评测失败时会展示输入、期望输出与实际输出
 - 每章目录自包含，可单独下载、单独学习
+
+> 第一次学编程或第一次学 Racket？先按顺序学完 01–09 章，再挑战 10–11 章。每章开头的“本节目标”（10–11 章还有“先记住一句话”）会告诉你这一章只解决什么问题。
 
 ## 内容一览
 
@@ -21,6 +23,14 @@
 | [07 高阶函数](sicp-tutorial/07-higher-order/content.md) | 过程参数/返回值、闭包、`map` | 成绩加分流水线、函数工厂与过程组合、通用排序与比较器 | 31 |
 | [08 赋值与局部状态](sicp-tutorial/08-mutation/content.md) | `set!`、闭包状态、共享序对、向量 | 银行账户批处理、可变座位表指令系统、可变库存管理器 | 21 |
 | [09 数据抽象](sicp-tutorial/09-data-abstraction/content.md) | 构造器/选择器、标签数据、抽象屏障 | 有理数批处理计算器、带标签图形系统、复数批处理计算器 | 20 |
+| [10 流与惰性求值](sicp-tutorial/10-streams/content.md) | 延迟求值、`cons-stream`、无穷序列、记忆化 | 偶数平方流、素数流、斐波那契流 | 22 |
+| [11 迷你解释器](sicp-tutorial/11-interpreter/content.md) | 表达式求值、环境、`let`、闭包、递归 | 四则运算求值器、带变量与 `let` 的求值器、带函数的迷你解释器 | 27 |
+
+**新手阅读建议：**
+
+- 01–09 章是基础，建议按顺序学；10–11 章是进阶，第一次学可以先跳过，等学完第 09 章再回来。
+- 每章先读“本节目标”，再跑 `demo.rkt`，最后做 `problemN`；卡住时看章末的“常见错误”，再对照失败测试点的输入、期望输出和自己的实际输出。
+- 遇到不认识的词，可以先看[术语小抄](#术语小抄)：教程里的词都会配上大白话解释和例子。
 
 完整说明、章节结构、评测器用法和 `#lang sicp` 注意事项见 **[sicp-tutorial/README.md](sicp-tutorial/README.md)**。
 
@@ -63,7 +73,7 @@ racket judge.rkt problem1    # 评测 problem1/yourcode.rkt
 
 每个章节目录是自包含的：只需要复制该章文件夹，并确保本机装好 Racket 和 `sicp` 包，不需要仓库其他章节的文件。
 
-- **GitHub Releases（推荐）**：推送 `v*` 标签（如 `v1.0.0`）时，仓库的 GitHub Actions 会自动生成 9 个单章压缩包（`01-variables.zip` … `09-data-abstraction.zip`）和完整包 `sicp-tutorial-full.zip`，在仓库的 **Releases** 页面直接下载对应模块即可。
+- **GitHub Releases（推荐）**：推送 `v*` 标签（如 `v1.0.0`）时，仓库的 GitHub Actions 会自动生成 11 个单章压缩包（`01-variables.zip` … `11-interpreter.zip`）和完整包 `sicp-tutorial-full.zip`，在仓库的 **Releases** 页面直接下载对应模块即可。
 - **Actions 手动打包**：在 GitHub 仓库的 **Actions → Package chapters → Run workflow** 手动运行，完成后在该次运行的 Artifacts 中下载 `sicp-tutorial-chapters`。
 - **本地打包**：在仓库根目录运行：
 
@@ -123,8 +133,33 @@ racket judge.rkt problem1    # 评测 problem1/yourcode.rkt
     ├── 06-lists/
     ├── 07-higher-order/
     ├── 08-mutation/
-    └── 09-data-abstraction/
+    ├── 09-data-abstraction/
+    ├── 10-streams/              # 进阶：流与惰性求值
+    └── 11-interpreter/          # 进阶：迷你解释器
 ```
+
+## 新手怎么读这份教程
+
+你不需要一次记住所有内容。建议按下面的顺序读每一章：
+
+1. **看“本节目标”和“先记住一句话”**：先知道这一章要解决什么问题；
+2. **读前面的讲解**：例子可以复制到 DrRacket 或命令行里亲手跑一遍；
+3. **运行 `demo.rkt`**：先猜输出，再看结果；
+4. **做 `problemN`**：读题 → 写 `yourcode.rkt` → 运行 `racket judge.rkt problemN`；
+5. **失败时只看第一个失败的测试点**：对比输入、期望输出、实际输出，改完再跑。
+
+### 术语小抄
+
+| 词 | 用大白话理解 |
+| --- | --- |
+| 表达式 | 一段能算出结果的代码，比如 `(+ 1 2)` 算出 3 |
+| 求值 | 把表达式算成结果的过程 |
+| 谓词 | 返回 `#t`（真）或 `#f`（假）的函数，比如 `even?` |
+| 递归 | 函数在解决小问题时调用自己 |
+| 闭包 | 一个函数 + 它记住的外层变量 |
+| 环境 | 一张“名字 → 值”的对照表，用来查变量当前的值 |
+| 流 | 需要多少才算多少的“懒”序列，可以表示无穷多项 |
+| 解释器 | 一个读入程序并算出结果的程序 |
 
 ## 评测说明
 
@@ -140,7 +175,7 @@ racket judge.rkt --help              # 查看用法
 - `yourcode.rkt` 初始是打印 `TODO` 的占位程序，默认评测不会通过；没有接口检查的题会判 `WA`，缺少必做接口的题会直接判 `CE`，均不会崩溃或超时。
 - 全部题目通过时汇总显示 `总评：3 / 3 题全通过；测试点 k / k`，命令退出码为 `0`。
 - `03-conditionals` 的 problem3 使用特殊路径检查器，输出任意一条合法最短路径都算通过。
-- `07-higher-order` 全部题目、`08-mutation` 的 problem1、`09-data-abstraction` 全部题目会检查题面列出的必做接口名；`07` 的 problem3 禁止使用内置 `sort` / `list-sort`。
+- `07-higher-order` 全部题目、`08-mutation` 的 problem1、`09-data-abstraction` 全部题目、`10-streams` 全部题目、`11-interpreter` 全部题目会检查题面列出的必做接口名；`07` 的 problem3 禁止使用内置 `sort` / `list-sort`。
 
 ## 关于 `#lang sicp`
 
