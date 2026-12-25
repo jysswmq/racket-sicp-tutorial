@@ -1,0 +1,21 @@
+# 个人答案、旧版备份与本地学习记录（不进入公开仓库）
+sicp-tutorial/backup/
+personal/
+notes/
+
+# 本地打包产物
+dist/
+
+# Racket 编译缓存
+compiled/
+*.zo
+*.dep
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.qoder/
+*.swp
+*~
+.DS_Store
+Thumbs.db

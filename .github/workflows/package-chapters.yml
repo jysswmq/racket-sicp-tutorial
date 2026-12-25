@@ -1,0 +1,40 @@
+name: Package chapters
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build chapter archives
+        run: |
+          mkdir -p dist
+          for dir in sicp-tutorial/[0-9][0-9]-*; do
+            name="$(basename "$dir")"
+            (cd sicp-tutorial && zip -qr "../dist/${name}.zip" "$name")
+          done
+          zip -qr dist/sicp-tutorial-full.zip \
+            README.md demo.rkt LICENSE \
+            sicp-tutorial/README.md sicp-tutorial/[0-9][0-9]-*
+
+      - name: Upload archives as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sicp-tutorial-chapters
+          path: dist/*.zip
+
+      - name: Publish release assets
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --generate-notes
